@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio Izak Bank Setti</title>
+<meta name="claude:search" content="Apresentação de portfólio de criação publicitária em slides 16:9, com capa minimalista branca e páginas de cases. O primeiro case mostra uma campanha de marca para um clube de livros, com cada peça original ao lado do seu mockup. Navega-se com as setas do teclado ou com os botões na base da tela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400&display=swap">
+<style>
+/* VOICE: quiet, confident, gallery-like.
+   IDEA: a blank white record sleeve; the work is the only colour.
+   PICTURE: the campaign pieces themselves, original beside mockup.
+   COLOUR and TYPE: paper white, graphite ink, Amora pink only inside the case. Instrument Serif + Hanken Grotesk + DM Mono for small marks.
+   LAYOUT: fixed 1920x1080 stage, wide margins, text small and low, images large. */
+
+/* === THEME === */
+:root{
+  --paper:#f6f5f1; --paper-2:#efeee9; --ink:#1d1d1b; --ink-2:#6b6a65; --ink-3:#a9a7a0;
+  --emboss-hi:#ffffff; --emboss-lo:rgba(0,0,0,.13);
+  --amora:#d8166a;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Helvetica Neue',Helvetica,Arial,sans-serif; --helv:'Helvetica Neue',Helvetica,Arial,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+  --pad:120px; --ease:cubic-bezier(.16,1,.3,1);
+  --stage-bg:#e9e8e3; --slide-bg:var(--paper);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === VIEWPORT BASE (mandatory fixed stage) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:#fff}.deck-viewport{position:static;overflow:visible;background:#fff}.deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}.slide{position:relative;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}.slide:last-child{break-after:auto;page-break-after:auto}.deck-controls{display:none!important}.slide{z-index:0}.reveal{opacity:1!important;transform:none!important;transition:none!important}.lb{display:none!important}.reel .fs{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* === PAPER TEXTURE (subtle, like a printed sleeve) === */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(1200px 700px at 20% 10%,rgba(255,255,255,.7),transparent 60%),
+             radial-gradient(900px 600px at 90% 100%,rgba(0,0,0,.035),transparent 60%)}
+
+/* === REVEAL === */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.25s}.d3{transition-delay:.4s}.d4{transition-delay:.55s}.d5{transition-delay:.7s}
+
+/* === SHARED TYPE === */
+.mark{font:400 17px/1.4 var(--mono);color:var(--ink-2);letter-spacing:.02em}
+.folio{position:absolute;right:var(--pad);bottom:64px;font:400 15px var(--mono);color:var(--ink-3)}
+.runner{position:absolute;left:var(--pad);bottom:64px;font:400 15px var(--mono);color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- === SLIDE 1: CAPA === -->
+<style>
+.cover .name{position:absolute;right:220px;top:626px;font:700 112px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);letter-spacing:-.035em}
+.cover .under{position:absolute;right:224px;top:762px;text-align:right}
+.cover .under p{font:400 22px/1.5 var(--sans);color:var(--ink-2)}
+.cover .under p.k{font:400 17px/1.6 var(--mono);color:var(--ink-3);margin-top:10px}
+.cover .contact{position:absolute;left:var(--pad);bottom:96px;display:grid;gap:8px}
+.cover .contact span,.cover .contact a{font:400 18px/1.3 var(--mono);color:var(--ink-2);text-decoration:none}
+.cover .contact a{border-bottom:1px solid var(--ink-3);justify-self:start}
+.cover .contact a:hover{color:var(--ink)}
+</style>
+<section class="slide cover active">
+  <h1 class="name reveal d1">Izak Bank Setti</h1>
+  <div class="under">
+    <p class="reveal d2">Portfólio · Criação Publicitária</p>
+    <p class="k reveal d3">Redação · Direção de arte · Fotografia</p>
+  </div>
+  <div class="contact reveal d4">
+    <span>izaksetti@gmail.com</span>
+    <span>(41) 99790-7858</span>
+    <a href="https://www.linkedin.com/in/izak-bank-setti-a12862298" target="_blank" rel="noopener">linkedin.com/in/izak-bank-setti-a12862298</a>
+  </div>
+</section>
+
+<!-- === SLIDE 2: AMORA · INTRODUÇÃO === -->
+<style>
+.intro{display:grid;grid-template-columns:720px 1fr;gap:110px;padding:120px var(--pad) 140px}
+.intro h2{font:700 136px/.95 var(--helv);color:var(--ink);letter-spacing:-.04em}
+.intro h2 em{font-style:normal;color:var(--amora)}
+.intro .lede{font:400 27px/1.55 var(--sans);color:var(--ink);margin-top:56px;max-width:640px}
+.intro dl{display:grid;grid-template-columns:180px 1fr;row-gap:18px;margin-top:60px;max-width:640px}
+.intro dt{font:400 16px/1.5 var(--mono);color:var(--ink-3)}
+.intro dd{font:400 20px/1.5 var(--sans);color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-self:center}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.strip > img:nth-child(2){transform:translateY(-48px)}
+.strip .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.146fr) minmax(0,1.992fr);gap:22px;align-items:start}
+.strip .wide img{aspect-ratio:auto;width:100%;height:auto;max-height:none}
+</style>
+<section class="slide intro">
+  <div>
+    <p class="mark reveal d1">Amora Livros · Campanha de marca</p>
+    <h2 class="reveal d2" style="margin-top:28px">Amora<br><em>Livros</em></h2>
+    <p class="lede reveal d3">A Amora é um clube de assinatura de livros escritos por mulheres contemporâneas. Todo mês, uma caixa com uma nova autora chega à casa da assinante. O desafio era apresentar a marca sem falar de produto, e sim do que ela representa.</p>
+    <dl class="reveal d4">
+      <dt>Cliente</dt><dd>Amora Livros</dd>
+      <dt>Contexto</dt><dd>Job da disciplina de Criação Publicitária · PUCPR · 2026</dd>
+      <dt>Créditos</dt><dd>Conceito, redação, direção de arte e fotografia: Izak Bank Setti</dd>
+    </dl>
+  </div>
+  <div class="strip reveal d5">
+    <img src="img/bar.jpg" alt="Peça da mulher no bar">
+    <img src="img/gari.jpg" alt="Peça da gari">
+    <img src="img/gotica.jpg" alt="Peça da garota gótica">
+    <div class="wide">
+      <img src="img/menina.jpg" alt="Peça da menina">
+      <img src="img/estante.jpg" alt="Peça da moça na estante">
+    </div>
+  </div>
+  <span class="runner">Amora Livros</span><span class="folio">02</span>
+</section>
+
+<!-- === SLIDE 3: CONCEITO === -->
+<style>
+.concept{padding:150px var(--pad)}
+.concept blockquote{font:400 128px/1.0 var(--serif);color:var(--ink);letter-spacing:-.02em;max-width:1500px}
+.concept blockquote em{color:var(--amora)}
+.concept .cols{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:96px;max-width:1500px}
+.concept .cols p{font:400 26px/1.6 var(--sans);color:var(--ink)}
+</style>
+<section class="slide concept">
+  <p class="mark reveal d1">Conceito</p>
+  <blockquote class="reveal d2" style="margin-top:36px">Toda mulher tem uma história <em>marcante.</em></blockquote>
+  <div class="cols">
+    <p class="reveal d3">Quando se pensa em mulheres com histórias marcantes, quase sempre vêm à cabeça nomes famosos: escritoras premiadas, atrizes, figuras que já estão nos livros. A campanha parte do contrário.</p>
+    <p class="reveal d4">Toda mulher tem uma história que merece ser lida, da menina que ainda nem chegou à primeira página à mulher que já viveu muitos capítulos. Cada peça liga a história de uma mulher do dia a dia ao universo dos livros.</p>
+  </div>
+  <span class="runner">Amora Livros</span><span class="folio">03</span>
+</section>
+
+<!-- === SLIDE 4: PEÇAS VERTICAIS === -->
+<style>
+.pieces{padding:96px var(--pad) 120px}
+.pieces .head{display:flex;justify-content:space-between;align-items:baseline}
+.pieces h3{font:700 48px/1 var(--helv);color:var(--ink);letter-spacing:-.025em}
+.cap{margin-top:26px}
+.cap q{display:block;font:400 italic 30px/1.15 var(--serif);color:var(--ink);quotes:none}
+.cap span{display:block;font:400 15px/1.5 var(--mono);color:var(--ink-3);margin-top:10px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:70px;margin-top:64px}
+.set{position:relative;height:640px}
+.set .o{position:absolute;left:0;top:0;width:430px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 28px 60px -30px rgba(0,0,0,.45)}
+.set .m{position:absolute;right:0;bottom:0;width:290px;aspect-ratio:1/1;object-fit:cover;border:10px solid var(--paper);box-shadow:0 24px 50px -26px rgba(0,0,0,.45)}
+</style>
+<section class="slide pieces">
+  <div class="head reveal d1"><h3>As peças · mídia vertical</h3><p class="mark">Original e aplicação</p></div>
+  <div class="trio">
+    <figure class="reveal d2">
+      <div class="set"><img class="o" src="img/bar.jpg" alt="Peça original: mulher no bar"><img class="m" src="img/bar-mock.jpg" alt="Mockup em banner de fachada"></div>
+      <figcaption class="cap"><q>A felicidade de um novo capítulo.</q><span>Banner de fachada</span></figcaption>
+    </figure>
+    <figure class="reveal d3">
+      <div class="set"><img class="o" src="img/gari.jpg" alt="Peça original: gari"><img class="m" src="img/gari-mock.jpg" alt="Mockup em página de revista" style="object-position:50% 50%"></div>
+      <figcaption class="cap"><q>Sentimentos que não cabem em uma folha.</q><span>Anúncio de revista</span></figcaption>
+    </figure>
+    <figure class="reveal d4">
+      <div class="set"><img class="o" src="img/gotica.jpg" alt="Peça original: garota gótica"><img class="m" src="img/gotica-mock.jpg" alt="Mockup em cavalete de calçada" style="object-position:54% 50%"></div>
+      <figcaption class="cap"><q>Personalidade que não se julga pela capa.</q><span>Cavalete de calçada</span></figcaption>
+    </figure>
+  </div>
+  <span class="runner">Amora Livros</span><span class="folio">04</span>
+</section>
+
+<!-- === SLIDE 5: PEÇAS HORIZONTAIS === -->
+<style>
+.pieces.h{padding-top:84px}
+.duoH{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:44px}
+.duoH .o{height:360px;width:auto;max-width:100%;display:block;box-shadow:0 24px 50px -28px rgba(0,0,0,.4)}
+.duoH .m{height:330px;width:auto;max-width:100%;display:block;margin-top:18px;box-shadow:0 20px 44px -28px rgba(0,0,0,.35)}
+.duoH .cap{margin-top:22px}
+</style>
+<section class="slide pieces h">
+  <div class="head reveal d1"><h3>As peças · mídia horizontal</h3><p class="mark">Original e aplicação</p></div>
+  <div class="duoH">
+    <figure class="reveal d2">
+      <img class="o" src="img/menina.jpg" alt="Peça original: menina no banco">
+      <img class="m" src="img/menina-mock.jpg" alt="Mockup em outdoor de calçada">
+      <figcaption class="cap"><q>Histórias que começam antes da primeira página.</q><span>Outdoor</span></figcaption>
+    </figure>
+    <figure class="reveal d3">
+      <img class="o" src="img/estante.jpg" alt="Peça original: moça em frente à estante">
+      <img class="m" src="img/estante-mock.jpg" alt="Mockup em painel de parede">
+      <figcaption class="cap"><q>Momentos que ultrapassam as entrelinhas.</q><span>Painel de parede</span></figcaption>
+    </figure>
+  </div>
+  <span class="runner">Amora Livros</span><span class="folio">05</span>
+</section>
+
+<!-- === SLIDE 6: GRANADO PET · INTRODUÇÃO E CONCEITO === -->
+<style>
+.gr{--gr:#083fd5}
+.gintro{display:grid;grid-template-columns:820px 1fr;gap:110px;padding:120px var(--pad) 140px}
+.gintro h2{font:700 112px/.95 var(--helv);color:var(--ink);letter-spacing:-.04em;white-space:nowrap}
+.gintro h2 em{font-style:normal;color:var(--gr)}
+.gintro .lede{font:400 27px/1.55 var(--sans);color:var(--ink);margin-top:56px;max-width:640px}
+.gintro dl{display:grid;grid-template-columns:180px 1fr;row-gap:18px;margin-top:60px;max-width:640px}
+.gintro dt{font:400 16px/1.5 var(--mono);color:var(--ink-3)}
+.gintro dd{font:400 20px/1.5 var(--sans);color:var(--ink)}
+.gintro .cpt{align-self:center;border-left:2px solid var(--gr);padding-left:64px}
+.gintro .cpt blockquote{font:400 96px/1.02 var(--serif);color:var(--ink);letter-spacing:-.02em;margin-top:30px}
+.gintro .cpt blockquote em{color:var(--gr)}
+</style>
+<section class="slide gr gintro">
+  <div>
+    <p class="mark reveal d1">Granado · Linha pet</p>
+    <h2 class="reveal d2" style="margin-top:28px">Granado <em>Pet</em></h2>
+    <p class="lede reveal d3">A Granado tem uma linha de cuidados para cães e gatos que pouca gente conhece. O job pedia roteiros de TV e rádio para apresentá-la ao público.</p>
+    <dl class="reveal d4">
+      <dt>Cliente</dt><dd>Granado · linha pet</dd>
+      <dt>Contexto</dt><dd>Job da disciplina de Criação Publicitária · PUCPR · 2026</dd>
+      <dt>Créditos</dt><dd>Conceito, redação, filme e spot de rádio: Izak Bank Setti</dd>
+    </dl>
+  </div>
+  <div class="cpt reveal d5">
+    <p class="mark">Conceito</p>
+    <blockquote>A linha pet com cheirinho de <em>cuidado.</em></blockquote>
+  </div>
+  <span class="runner">Granado Pet</span><span class="folio">06</span>
+</section>
+
+<!-- === SLIDE 7: GRANADO PET · STORYTELLING === -->
+<style>
+.gstory{padding:150px var(--pad)}
+.gstory blockquote{font:400 112px/1.02 var(--serif);color:var(--ink);letter-spacing:-.02em;max-width:1560px}
+.gstory blockquote em{color:var(--gr)}
+.gstory .cols{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:96px;max-width:1500px}
+.gstory .cols p{font:400 26px/1.6 var(--sans);color:var(--ink)}
+</style>
+<section class="slide gr gstory">
+  <p class="mark reveal d1">A ideia</p>
+  <blockquote class="reveal d2" style="margin-top:36px">Afinal, qual é o <em>cheiro</em> da<br>linha pet Granado?</blockquote>
+  <div class="cols">
+    <p class="reveal d3">Tudo partiu dessa pergunta. Pouca gente conhece a linha pet da marca, e isso abriu espaço para dar a ela um cheiro abstrato.</p>
+    <p class="reveal d4">Quando falamos de cães e gatos, é impossível não lembrar do amor que temos por eles. Esse amor aparece no jeito como tratamos e cuidamos dos nossos melhores amigos, que é traduzido pelo mais belo ato de cumplicidade: o carinho.</p>
+  </div>
+  <span class="runner">Granado Pet</span><span class="folio">07</span>
+</section>
+
+<!-- === SLIDE 8: GRANADO PET · ROTEIROS (FILME + SPOT) === -->
+<style>
+.groteiro{padding:96px var(--pad) 120px}
+.groteiro .head{display:flex;justify-content:space-between;align-items:baseline}
+.groteiro h3{font:700 48px/1 var(--helv);color:var(--ink);letter-spacing:-.025em}
+.groteiro .two{display:grid;grid-template-columns:1000px 1fr;gap:80px;margin-top:52px}
+.groteiro .col{border-left:2px solid var(--gr);padding-left:40px}
+.groteiro .col h4{font:700 30px/1 var(--helv);color:var(--gr);letter-spacing:-.01em;margin-bottom:26px}
+.groteiro .col p{font:400 23px/1.45 var(--sans);color:var(--ink);margin-bottom:12px}
+.groteiro .col p.d{font:400 16px/1.5 var(--mono);color:var(--ink-2);letter-spacing:.01em;margin-bottom:6px}
+.groteiro .col p.who{font:700 18px/1.4 var(--sans);letter-spacing:.04em;margin-bottom:2px}
+.groteiro .col p.end{font-weight:700;color:var(--gr)}
+.nb{white-space:nowrap}
+</style>
+<section class="slide gr groteiro">
+  <div class="head reveal d1"><h3>Os roteiros</h3><p class="mark">Filme para TV · Spot de rádio</p></div>
+  <div class="two">
+    <div class="col reveal d2">
+      <h4>Filme 30”</h4>
+      <p class="d">CENA: Mulher deitada no divã falando com uma psicóloga.</p>
+      <p class="d">[plano aberto mostrando mulher e psicóloga no consultório]</p>
+      <p class="who">PERSONAGEM FEMININA:</p>
+      <p>Olha, acho que o Theo joga um bingo de como brincar com minha paciência.</p>
+      <p class="d">[Mulher deitada em plongée total · Plano Americano]</p>
+      <p>É cada coisa… Chega tarde de noite, entra no quarto fazendo barulho, tropeça na cama, baba no travesseiro e insiste querer dormir de conchinha.</p>
+      <p class="d">[Primeiro plano, mulher levantando para falar sentada falando irritada]</p>
+      <p>Pra acabar… De manhã, o cara de pau me olha sorrindo, repito, SORRINDO! E o pior, eu perdoo ele. Passo pano, dou banho e mãozinha na cabeça, sou conivente mesmo.</p>
+      <p class="d">[CACHORRO PULA NA MULHER E COMEÇA A LAMBER ELA]</p>
+      <p class="who">NARRADOR:</p>
+      <p>Quem cuida sabe: o amor é o ato mais belo de cumplicidade.</p>
+      <p class="d">CENA: BLUR + LETTERING COM LOGO DA GRANADO</p>
+      <p class="end">A Granado entende o mesmo. A linha pet com cheirinho de cuidado.</p>
+    </div>
+    <div class="col reveal d3">
+      <h4>Spot de rádio 30”</h4>
+      <p class="who" style="margin-bottom:12px">CONVOCAMOS TODOS OS PAIS DE PET PARA UM COMUNICADO URGENTE.</p>
+      <p>Foi identificado um defeito GRAVE em diversos lares.</p>
+      <p>Cachorros e gatos deixados sozinhos ou esquecidos apresentam falhas de carinho acumulado. Os sintomas mais notáveis são: olhares pidões, latidos de madrugada e uma insistência hercúlea para subir no sofá novo quando estão <span class="nb">su-ji-nhos</span>.</p>
+      <p>Diferente de um carro, seu filhote não tem defeitos de fábrica. Só precisam de manutenção e muito <span class="nb">ca-ri-nho</span>.</p>
+      <p class="end">Compareça à unidade mais próxima da Granado e conheça a linha pet que tem cheiro de cuidado.</p>
+    </div>
+  </div>
+  <span class="runner">Granado Pet</span><span class="folio">08</span>
+</section>
+
+<!-- === SLIDE 9: CHEF HERMES · BRIEFING E ESTRATÉGIA === -->
+<style>
+.ch{--ch:#9a6a2f}
+.reel{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden;cursor:zoom-in;box-shadow:0 28px 60px -30px rgba(0,0,0,.5)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .tag{position:absolute;left:14px;bottom:12px;font:400 13px/1 var(--mono);color:#fff;letter-spacing:.03em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.reel .fs{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff;font:400 16px/1 var(--sans)}
+.hintro{display:grid;grid-template-columns:1fr 440px;gap:120px;padding:110px var(--pad) 130px}
+.hintro h2{font:700 112px/.95 var(--helv);color:var(--ink);letter-spacing:-.04em;margin-top:28px}
+.hintro h2 em{font-style:normal;color:var(--ch)}
+.hintro .lede{font:400 25px/1.55 var(--sans);color:var(--ink);margin-top:44px;max-width:900px}
+.hintro .strat{margin-top:40px;border-left:2px solid var(--ch);padding-left:36px;max-width:900px}
+.hintro .strat p{font:400 italic 40px/1.15 var(--serif);color:var(--ink)}
+.hintro .strat p em{color:var(--ch)}
+.hintro dl{display:grid;grid-template-columns:180px 1fr;row-gap:14px;margin-top:44px;max-width:900px}
+.hintro dt{font:400 16px/1.5 var(--mono);color:var(--ink-3)}
+.hintro dd{font:400 20px/1.5 var(--sans);color:var(--ink)}
+.hintro .reel{align-self:center;width:440px}
+</style>
+<section class="slide ch hintro">
+  <div>
+    <p class="mark reveal d1">Freelance · Assessoria de comunicação</p>
+    <h2 class="reveal d2">Chef Hermes <em>Custódio</em></h2>
+    <p class="lede reveal d3">Hermes é referência em cozinha clássica no Paraná e dá aula no Centro Europeu, mas seu restaurante, o Gianttura, era mais conhecido do que ele. O chef queria se aproximar dos estudantes de gastronomia e virar referência para eles também fora do Centro Europeu.</p>
+    <div class="strat reveal d4"><p>Estratégia: construir o arquétipo do <em>sábio</em> com ações que aproximam o chef dos estudantes.</p></div>
+    <dl class="reveal d5">
+      <dt>Cliente</dt><dd>Chef Hermes Custódio</dd>
+      <dt>Créditos</dt><dd>Estratégia, planejamento, roteiro, captação e edição: Izak Bank Setti</dd>
+    </dl>
+  </div>
+  <div class="reel reveal d3" data-src="vid/o-hermes.mp4"><video src="vid/o-hermes.mp4" poster="vid/o-hermes.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Reel de apresentação</span></div>
+  <span class="runner">Chef Hermes</span><span class="folio">09</span>
+</section>
+
+<!-- === SLIDE 10: CHEF HERMES · O EVENTO === -->
+<style>
+.hevent{display:grid;grid-template-columns:440px 1fr;gap:110px;padding:110px var(--pad) 130px}
+.hevent .reel{width:440px;align-self:center}
+.hevent h3{font:700 64px/1 var(--helv);color:var(--ink);letter-spacing:-.03em;margin-top:24px}
+.hevent .lede{font:400 24px/1.55 var(--sans);color:var(--ink);margin-top:30px;max-width:1000px}
+.hevent .days{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:44px}
+.hevent .days h4,.hevent .acts h4{font:700 22px/1.2 var(--helv);color:var(--ch);margin-bottom:10px}
+.hevent .days p{font:400 20px/1.5 var(--sans);color:var(--ink)}
+.hevent .acts{margin-top:44px;border-top:1px solid #d9d7d0;padding-top:30px}
+.hevent .acts ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.hevent .acts li{font:400 19px/1.5 var(--sans);color:var(--ink)}
+.hevent .acts li b{display:block;font:400 15px/1.5 var(--mono);color:var(--ink-2);margin-bottom:6px;font-weight:400}
+</style>
+<section class="slide ch hevent">
+  <div class="reel reveal d2" data-src="vid/l-hermitage.mp4"><video src="vid/l-hermitage.mp4" poster="vid/l-hermitage.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Reel do evento</span></div>
+  <div>
+    <p class="mark reveal d1">A ação</p>
+    <h3 class="reveal d2">Workshop de gastronomia na PUC</h3>
+    <p class="lede reveal d3">Planejei e roteirizei um workshop de dois dias em que o chef cozinha junto com os estudantes, do pré-preparo ao serviço de um restaurante experimental aberto a convidados.</p>
+    <div class="days reveal d4">
+      <div><h4>Dia 1 · Pré-produção</h4><p>Apresentação do menu, divisão das equipes, demonstração de técnicas e dicas profissionais do chef, com espaço para as dúvidas dos alunos.</p></div>
+      <div><h4>Dia 2 · Restaurante experimental</h4><p>Os alunos finalizam e empratam o menu para os convidados. O chef circula pelo salão conversando sobre gastronomia, carreira e processo criativo.</p></div>
+    </div>
+    <div class="acts reveal d5">
+      <h4>Ações especiais</h4>
+      <ul>
+        <li><b>Material impresso</b>Menu personalizado com as receitas do workshop no verso, para alunos e convidados.</li>
+        <li><b>Brinde</b>Adesivos exclusivos “Selo Hermes de Qualidade”.</li>
+        <li><b>Sorteio</b>Voucher de R$ 150 para consumo no Gianttura.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="runner">Chef Hermes</span><span class="folio">10</span>
+</section>
+
+<!-- === SLIDE 11: CHEF HERMES · REELS === -->
+<style>
+.hreels{padding:96px var(--pad) 120px}
+.hreels .head{display:flex;justify-content:space-between;align-items:baseline}
+.hreels h3{font:700 48px/1 var(--helv);color:var(--ink);letter-spacing:-.025em}
+.hreels .lede{font:400 22px/1.5 var(--sans);color:var(--ink-2);margin-top:18px;max-width:1100px}
+.hreels .row{display:grid;grid-template-columns:repeat(5,1fr);gap:36px;margin-top:44px}
+</style>
+<section class="slide ch hreels">
+  <div class="head reveal d1"><h3>Reels para o Instagram do chef</h3><p class="mark">Roteiro, captação e edição</p></div>
+  <p class="lede reveal d2">Receitas clássicas e do dia a dia ensinadas pelo próprio chef.</p>
+  <div class="row reveal d3">
+    <div class="reel" data-src="vid/a-tal-da-galinhada.mp4"><video src="vid/a-tal-da-galinhada.mp4" poster="vid/a-tal-da-galinhada.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">A tal da galinhada</span></div>
+    <div class="reel" data-src="vid/quiabo.mp4"><video src="vid/quiabo.mp4" poster="vid/quiabo.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Quiabo</span></div>
+    <div class="reel" data-src="vid/virado-de-feijao.mp4"><video src="vid/virado-de-feijao.mp4" poster="vid/virado-de-feijao.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Virado de feijão</span></div>
+    <div class="reel" data-src="vid/risoto-v2.mp4"><video src="vid/risoto-v2.mp4" poster="vid/risoto-v2.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Risoto</span></div>
+    <div class="reel" data-src="vid/ovo.mp4"><video src="vid/ovo.mp4" poster="vid/ovo.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Ovo</span></div>
+  </div>
+  <span class="runner">Chef Hermes</span><span class="folio">11</span>
+</section>
+
+<!-- === SLIDE 12: SOLTA A CARTA · O PROJETO === -->
+<style>
+.sc{--sc:#e8661f}
+.sintro{display:grid;grid-template-columns:860px 1fr;gap:100px;padding:110px var(--pad) 130px}
+.sintro h2{font:700 108px/.95 var(--helv);color:var(--ink);letter-spacing:-.04em;margin-top:28px;white-space:nowrap}
+.sintro h2 em{font-style:normal;color:var(--sc)}
+.sintro .lede{font:400 24px/1.55 var(--sans);color:var(--ink);margin-top:40px}
+.sintro dl{display:grid;grid-template-columns:170px 1fr;row-gap:14px;margin-top:40px}
+.sintro dt{font:400 16px/1.5 var(--mono);color:var(--ink-3)}
+.sintro dd{font:400 20px/1.5 var(--sans);color:var(--ink)}
+.sintro dd a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--sc)}
+.sintro dd a:hover{color:var(--sc)}
+.sintro .pics{position:relative;align-self:center;height:800px}
+.sintro .pics figure{position:absolute;margin:0}
+.sintro .pics img{display:block;width:100%;height:auto;box-shadow:0 28px 60px -30px rgba(0,0,0,.45)}
+.sintro .pics figcaption{font:400 14px/1.4 var(--mono);color:var(--ink-3);margin-top:12px}
+.sintro .p1{left:0;top:0;width:560px}
+.sintro .p2{right:0;bottom:0;width:440px}
+.sintro .p2 img{border:10px solid var(--paper)}
+</style>
+<section class="slide sc sintro">
+  <div>
+    <p class="mark reveal d1">Projeto acadêmico · Conscientização</p>
+    <h2 class="reveal d2">Solta a <em>Carta</em></h2>
+    <p class="lede reveal d3">Projeto acadêmico criado para combater a segunda maior dependência da sociedade brasileira: a ludopatia. Nosso objetivo era desmistificar a persona do apostador, quebrando tabus e estigmas ligados à imagem dos jogadores. O público-alvo do Movimento Solta a Carta eram alunos de Ensino Médio, que muitas vezes apostavam sem o conhecimento dos pais.</p>
+    <dl class="reveal d4">
+      <dt>Contexto</dt><dd>Projeto da disciplina de Production Design · PUCPR · 2026</dd>
+      <dt>Meu papel</dt><dd>Coordenador principal do projeto. Roteirista, diretor de arte e editor do filme. Redator das peças gráficas.</dd>
+      <dt>Site</dt><dd><a href="https://soltacarta.com.br/" target="_blank" rel="noopener">soltacarta.com.br</a> · desenvolvido inteiramente por mim</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/projetosoltaacarta/" target="_blank" rel="noopener">@projetosoltaacarta</a></dd>
+    </dl>
+  </div>
+  <div class="pics reveal d5">
+    <figure class="p1"><img src="img/sac/imprensa.jpg" alt="Matéria da BandNews FM sobre o projeto"><figcaption>Na imprensa · BandNews FM, 12/10/2026</figcaption></figure>
+    <figure class="p2"><img src="img/sac/banner.jpg" alt="Banner do projeto na dinâmica com alunos do Ensino Médio"><figcaption>Banner na dinâmica com alunos do Ensino Médio</figcaption></figure>
+  </div>
+  <span class="runner">Solta a Carta</span><span class="folio">12</span>
+</section>
+
+<!-- === SLIDE 13: SOLTA A CARTA · FILME === -->
+<style>
+.sfilm{display:grid;grid-template-columns:1120px 1fr;gap:80px;padding:110px var(--pad) 130px;align-items:center}
+.reel.wide{aspect-ratio:16/9;width:1120px}
+.sfilm h3{font:700 44px/1 var(--helv);color:var(--ink);letter-spacing:-.03em;margin-top:20px}
+.sfilm .lede{font:400 21px/1.55 var(--sans);color:var(--ink);margin-top:26px}
+.sfilm .beats{margin-top:28px;display:grid;gap:18px}
+.sfilm .beats div{border-left:2px solid var(--sc);padding-left:20px}
+.sfilm .beats b{display:block;font:400 14px/1.4 var(--mono);color:var(--ink-2);margin-bottom:4px;font-weight:400}
+.sfilm .beats p{font:400 18px/1.5 var(--sans);color:var(--ink)}
+.sfilm blockquote{font:400 italic 32px/1.15 var(--serif);color:var(--ink);margin-top:30px}
+.sfilm blockquote em{color:var(--sc)}
+.flinks{position:absolute;right:220px;bottom:60px;display:flex;gap:36px;z-index:2}
+.flinks a{font:400 16px/1 var(--mono);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--sc);padding-bottom:3px}
+.flinks a:hover{color:var(--sc)}
+.sfilm .lede{font-size:23px}
+.sfilm .cred{font:400 15px/1.5 var(--mono);color:var(--ink-3);margin-top:24px}
+</style>
+<section class="slide sc sfilm">
+  <div class="reel wide reveal d2" data-src="vid/solta-a-carta.mp4"><video src="vid/solta-a-carta.mp4" poster="vid/solta-a-carta.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Filme · versão final</span></div>
+  <div>
+    <p class="mark reveal d1">Filme</p>
+    <h3 class="reveal d2">O jogador não tem cara</h3>
+    <p class="lede reveal d3">No início do projeto, visitei uma roda de conversa dos Jogadores Anônimos. Conversei com pessoas em processo de reabilitação sobre as maiores dores do vício em apostas e sobre como elas enxergavam a publicidade do jogo no Brasil.</p>
+    <blockquote class="reveal d5">“No Brasil, o jogador não tem cara, classe, nem gênero. Vício não é desvio de caráter, <em>é problema de saúde.”</em></blockquote>
+    <p class="cred reveal d5">Roteiro, direção de arte e edição: Izak Bank Setti</p>
+  </div>
+  <span class="runner">Solta a Carta</span><nav class="flinks"><a href="https://docs.google.com/document/d/1BEcwKKtd6ASO1yM0JBZq_y-RfGDBDK2meBFtLtofnlc/edit?usp=sharing" target="_blank" rel="noopener">Roteiro original ↗</a><a href="https://open.spotify.com/track/1Sj03RLkz3VfpUoPM1AEw1" target="_blank" rel="noopener">Trilha do filme no Spotify ↗</a></nav><span class="folio">13</span>
+</section>
+
+<!-- === SLIDE 14: SOLTA A CARTA · PEÇAS GRÁFICAS === -->
+<style>
+.sprint{padding:96px var(--pad) 120px}
+.sprint .head{display:flex;justify-content:space-between;align-items:baseline}
+.sprint h3{font:700 48px/1 var(--helv);color:var(--ink);letter-spacing:-.025em}
+.sprint .row{display:flex;gap:30px;margin-top:90px;align-items:flex-end}
+.sprint figure{margin:0;min-width:0}
+.sprint img{display:block;width:100%;height:auto;box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}
+.sprint .cap{margin-top:20px}
+.sprint .cap q{font-size:24px}
+.sprint .side{display:block;font:400 13px/1 var(--mono);color:var(--ink-2);margin-bottom:10px}
+</style>
+<section class="slide sc sprint">
+  <div class="head reveal d1"><h3>Peças gráficas</h3><p class="mark">Redação: Izak Bank Setti</p></div>
+  <div class="row">
+    <figure class="reveal d2" style="flex:1"><img src="img/sac/a2-1.jpg" alt="Cartaz A2: Não aposte na ludopatia"><figcaption class="cap"><q>Não aposte na ludopatia.</q><span>Cartaz A2 · banner</span></figcaption></figure>
+    <figure class="reveal d3" style="flex:1"><img src="img/sac/a3-1.jpg" alt="Cartaz A3: Você sabe o que é ludopatia?"><figcaption class="cap"><q>Você sabe o que é ludopatia?</q><span>Cartaz A3</span></figcaption></figure>
+    <figure class="reveal d4" style="flex:3.06"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><div><span class="side">Frente · brinde</span><img src="img/sac/lambe-1.jpg" alt="Flyer, frente com o brinde"></div><div><span class="side">Verso · versão 1</span><img src="img/sac/lambe-2.jpg" alt="Flyer, verso versão 1"></div><div><span class="side">Verso · versão 2</span><img src="img/sac/lambe-3.jpg" alt="Flyer, verso versão 2"></div></div><figcaption class="cap"><q>Pegue. É por nossa conta.</q><span>Flyer frente e verso, em duas versões. Na frente, um brinde para os alunos; no verso, as informações sobre a ludopatia.</span></figcaption></figure>
+  </div>
+  <span class="runner">Solta a Carta</span><span class="folio">14</span>
+</section>
+
+<!-- === SLIDE 15: FOTOGRAFIA · MOODBOARD === -->
+<style>
+.foto{padding:96px var(--pad) 120px}
+.foto .head{display:flex;justify-content:space-between;align-items:flex-end}
+.foto h3{font:700 52px/1.05 var(--helv);color:var(--ink);letter-spacing:-.03em;margin-top:18px;max-width:1300px}
+.foto h3 em{font-style:normal;color:var(--ink-2)}
+.foto .more{font:400 16px/1 var(--mono);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.foto .board{position:relative;width:1680px;height:664px;margin-top:44px}
+.foto .ph{position:absolute;object-fit:cover;display:block;cursor:zoom-in;max-width:none;max-height:none;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.foto .ph:hover{transform:scale(1.02);box-shadow:0 20px 40px -20px rgba(0,0,0,.5);z-index:2}
+</style>
+<section class="slide foto">
+  <div class="head reveal d1">
+    <div><p class="mark">Fotografia</p><h3>Já fotografei eventos, retratos, publicidades e natureza.</h3></div>
+    <a class="more" href="https://lbsetti.github.io/ibsetti.github.io/site/" target="_blank" rel="noopener">Portfólio de fotografia completo ↗</a>
+  </div>
+  <div class="board reveal d2">
+      <img class="ph" src="img/foto/gaby-roxo.jpg" alt="Fotografia de Izak Bank Setti" style="left:0.0px;top:0.0px;width:145.2px;height:217.9px">
+      <img class="ph" src="img/foto/cafe.jpg" alt="Fotografia de Izak Bank Setti" style="left:157.2px;top:0.0px;width:327.0px;height:217.9px">
+      <img class="ph" src="img/foto/sao-francisco.jpg" alt="Fotografia de Izak Bank Setti" style="left:496.3px;top:0.0px;width:145.2px;height:217.9px">
+      <img class="ph" src="img/foto/isa.jpg" alt="Fotografia de Izak Bank Setti" style="left:653.5px;top:0.0px;width:388.2px;height:217.9px">
+      <img class="ph" src="img/foto/arara.jpg" alt="Fotografia de Izak Bank Setti" style="left:1053.7px;top:0.0px;width:188.7px;height:217.9px">
+      <img class="ph" src="img/foto/kaue-conceito.jpg" alt="Fotografia de Izak Bank Setti" style="left:1254.4px;top:0.0px;width:268.4px;height:217.9px">
+      <img class="ph" src="img/foto/gari.jpg" alt="Fotografia de Izak Bank Setti" style="left:1534.8px;top:0.0px;width:145.2px;height:217.9px">
+      <img class="ph" src="img/foto/panning.jpg" alt="Fotografia de Izak Bank Setti" style="left:0.0px;top:229.9px;width:267.2px;height:200.8px">
+      <img class="ph" src="img/foto/hermes-vinho.jpg" alt="Fotografia de Izak Bank Setti" style="left:279.2px;top:229.9px;width:133.8px;height:200.8px">
+      <img class="ph" src="img/foto/helo-estante.jpg" alt="Fotografia de Izak Bank Setti" style="left:425.0px;top:229.9px;width:404.4px;height:200.8px">
+      <img class="ph" src="img/foto/corinthians.jpg" alt="Fotografia de Izak Bank Setti" style="left:841.4px;top:229.9px;width:133.8px;height:200.8px">
+      <img class="ph" src="img/foto/ferrero.jpg" alt="Fotografia de Izak Bank Setti" style="left:987.1px;top:229.9px;width:233.8px;height:200.8px">
+      <img class="ph" src="img/foto/gaby-lowkey.jpg" alt="Fotografia de Izak Bank Setti" style="left:1233.0px;top:229.9px;width:133.8px;height:200.8px">
+      <img class="ph" src="img/foto/pudim.jpg" alt="Fotografia de Izak Bank Setti" style="left:1378.8px;top:229.9px;width:301.2px;height:200.8px">
+      <img class="ph" src="img/foto/kaue-plonge.jpg" alt="Fotografia de Izak Bank Setti" style="left:0.0px;top:442.7px;width:183.7px;height:221.8px">
+      <img class="ph" src="img/foto/biazetto.jpg" alt="Fotografia de Izak Bank Setti" style="left:195.7px;top:442.7px;width:332.8px;height:221.8px">
+      <img class="ph" src="img/foto/menina.jpg" alt="Fotografia de Izak Bank Setti" style="left:540.5px;top:442.7px;width:315.2px;height:221.8px">
+      <img class="ph" src="img/foto/hermes-ext.jpg" alt="Fotografia de Izak Bank Setti" style="left:867.7px;top:442.7px;width:147.8px;height:221.8px">
+      <img class="ph" src="img/foto/kaue-joia.jpg" alt="Fotografia de Izak Bank Setti" style="left:1027.5px;top:442.7px;width:321.1px;height:221.8px">
+      <img class="ph" src="img/foto/helo-sentada.jpg" alt="Fotografia de Izak Bank Setti" style="left:1360.6px;top:442.7px;width:319.4px;height:221.8px">
+  </div>
+  <span class="runner">Fotografia</span><span class="folio">15</span>
+</section>
+
+<!-- === SLIDE 16: ENCERRAMENTO === -->
+<style>
+.fim{display:grid;grid-template-columns:1fr 620px;gap:120px;padding:120px var(--pad) 140px;align-items:center}
+.fim h2{font:700 168px/.9 var(--helv);color:var(--ink);letter-spacing:-.05em}
+.fim .sub{font:400 28px/1.5 var(--sans);color:var(--ink-2);margin-top:36px;max-width:820px}
+.fim .contact{display:grid;gap:14px;margin-top:64px}
+.fim .contact a,.fim .contact span{font:400 20px/1.3 var(--mono);color:var(--ink);text-decoration:none;justify-self:start}
+.fim .contact a{border-bottom:1.5px solid var(--ink-3);padding-bottom:3px}
+.fim .contact a:hover{border-color:var(--ink)}
+.fim figure{margin:0}
+.fim img{display:block;width:620px;height:auto;max-height:none;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.fim figcaption{font:400 15px/1.4 var(--mono);color:var(--ink-3);margin-top:14px;text-align:right}
+</style>
+<section class="slide fim">
+  <div>
+    <p class="mark reveal d1">Obrigado pela leitura</p>
+    <h2 class="reveal d2" style="margin-top:28px">Vamos criar<br>juntos?</h2>
+    <div class="contact reveal d4">
+      <a href="mailto:izaksetti@gmail.com">izaksetti@gmail.com</a>
+      <span>(41) 99790-7858</span>
+      <a href="https://www.linkedin.com/in/izak-bank-setti-a12862298" target="_blank" rel="noopener">linkedin.com/in/izak-bank-setti-a12862298</a>
+      <a href="https://lbsetti.github.io/ibsetti.github.io/site/" target="_blank" rel="noopener">Portfólio de fotografia ↗</a>
+    </div>
+  </div>
+  <figure class="reveal d3"><img src="img/izak.jpg" alt="Izak Bank Setti"><figcaption>Izak Bank Setti</figcaption></figure>
+  <span class="runner">Izak Bank Setti</span><span class="folio">16</span>
+</section>
+
+</main>
+</div>
+
+
+<!-- === REEL LIGHTBOX (outside stage, full screen) === -->
+<style>
+.lb{position:fixed;inset:0;z-index:2000;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb video{max-height:100vh;max-width:100vw;width:auto;height:auto;background:#000}
+.lb img{max-height:94vh;max-width:94vw;display:none}
+.lb.img video{display:none}.lb.img img{display:block}
+.lb button{all:unset;position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:grid;place-items:center;font:400 24px/1 sans-serif;cursor:pointer}
+.lb button:focus-visible{outline:2px solid #fff}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Reel em tela cheia"><video id="lbv" controls playsinline></video><img id="lbi" alt="Fotografia em tamanho grande"><button id="lbx" aria-label="Fechar">×</button></div>
+
+<!-- === CONTROLS (outside stage) === -->
+<style>
+.deck-controls{display:flex;gap:10px;align-items:center;font:400 13px var(--mono);color:#6b6a65}
+.deck-controls button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.7);color:#1d1d1b;font-size:18px}
+.deck-controls button:focus-visible{outline:2px solid #1d1d1b}
+</style>
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prev" aria-label="Anterior">‹</button><span id="count">1 / 16</span><button id="next" aria-label="Próximo">›</button>
+</nav>
+
+<script>
+{
+  /* === SLIDE CONTROLLER === */
+  const stage=document.getElementById('deckStage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const count=document.getElementById('count');
+  let i=0;
+  const fit=()=>{const f=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`};
+  const lb=document.getElementById('lb'),lbv=document.getElementById('lbv');
+  const show=n=>{i=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('visible',k===i);s.querySelectorAll('.reel video').forEach(v=>{if(k===i){v.play().catch(()=>{})}else{v.pause()}})});count.textContent=`${i+1} / ${slides.length}`};
+  const lbi=document.getElementById('lbi');
+  const closeLb=()=>{lbv.pause();lbv.removeAttribute('src');lbv.load();lb.classList.remove('on','img');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+  document.querySelectorAll('.reel').forEach(r=>r.addEventListener('click',()=>{lbv.src=r.dataset.src;lbv.muted=false;lb.classList.add('on');lbv.play().catch(()=>{});document.getElementById('lbx').focus()}));
+  document.getElementById('lbx').onclick=closeLb;
+  document.querySelectorAll('.ph').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lb.classList.add('on','img');document.getElementById('lbx').focus()}));
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+  fit();addEventListener('resize',fit);
+  addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')closeLb();return}if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}});
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(x0===null||lb.classList.contains('on'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+  let lock=0;addEventListener('wheel',e=>{if(lb.classList.contains('on'))return;const t=Date.now();if(t-lock<700)return;if(Math.abs(e.deltaY)>30){lock=t;show(i+(e.deltaY>0?1:-1))}},{passive:true});
+  requestAnimationFrame(()=>show(0));
+}
+</script>
+</body>
+</html>
