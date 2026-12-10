@@ -438,7 +438,7 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 .sfilm .cred{font:400 15px/1.5 var(--mono);color:var(--ink-3);margin-top:24px}
 </style>
 <section class="slide sc sfilm">
-  <div class="reel wide reveal d2" data-src="vid/solta-a-carta.mp4"><video src="vid/solta-a-carta.mp4" poster="vid/solta-a-carta.jpg" muted loop playsinline preload="metadata"></video><span class="fs">⤢</span><span class="tag">Filme · versão final</span></div>
+  <div class="reel wide yt reveal d2" data-yt="QQ1ZFXVLm-w" role="button" tabindex="0" aria-label="Assistir ao filme Solta a Carta"><img src="vid/solta-a-carta-capa.jpg" alt="Cena do filme Solta a Carta"><span class="play" aria-hidden="true"></span><span class="tag">Filme · versão final · assista em HD</span></div>
   <div>
     <p class="mark reveal d1">Filme</p>
     <h3 class="reveal d2">O jogador não tem cara</h3>
@@ -551,10 +551,17 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 .lb video{max-height:100vh;max-width:100vw;width:auto;height:auto;background:#000}
 .lb img{max-height:94vh;max-width:94vw;display:none}
 .lb.img video{display:none}.lb.img img{display:block}
+.lb iframe{display:none;border:0;width:min(94vw,calc(94vh*16/9));aspect-ratio:16/9;height:auto;background:#000}
+.lb.yt iframe{display:block}.lb.yt video{display:none}
+.reel.yt img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;max-height:none}
+.reel.yt .play{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:rgba(0,0,0,.55);transition:background .3s var(--ease),transform .3s var(--ease)}
+.reel.yt .play::after{content:"";position:absolute;left:44px;top:34px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent #fff}
+.reel.yt:hover .play{background:var(--sc,#e8661f);transform:scale(1.06)}
+.reel.yt:focus-visible{outline:3px solid var(--sc,#e8661f);outline-offset:4px}
 .lb button{all:unset;position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:grid;place-items:center;font:400 24px/1 sans-serif;cursor:pointer}
 .lb button:focus-visible{outline:2px solid #fff}
 </style>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Reel em tela cheia"><video id="lbv" controls playsinline></video><img id="lbi" alt="Fotografia em tamanho grande"><button id="lbx" aria-label="Fechar">×</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Reel em tela cheia"><iframe id="lbf" title="Filme Solta a Carta no YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><video id="lbv" controls playsinline></video><img id="lbi" alt="Fotografia em tamanho grande"><button id="lbx" aria-label="Fechar">×</button></div>
 
 <!-- === CONTROLS (outside stage) === -->
 <style>
@@ -578,8 +585,11 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
   const lb=document.getElementById('lb'),lbv=document.getElementById('lbv');
   const show=n=>{i=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('visible',k===i);s.querySelectorAll('.reel video').forEach(v=>{if(k===i){v.play().catch(()=>{})}else{v.pause()}})});count.textContent=`${i+1} / ${slides.length}`};
   const lbi=document.getElementById('lbi');
-  const closeLb=()=>{lbv.pause();lbv.removeAttribute('src');lbv.load();lb.classList.remove('on','img');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
-  document.querySelectorAll('.reel').forEach(r=>r.addEventListener('click',()=>{lbv.src=r.dataset.src;lbv.muted=false;lb.classList.add('on');lbv.play().catch(()=>{});document.getElementById('lbx').focus()}));
+  const lbf=document.getElementById('lbf');
+  const closeLb=()=>{lbv.pause();lbv.removeAttribute('src');lbv.load();lbf.removeAttribute('src');lb.classList.remove('on','img','yt');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+  const openYt=r=>{lbf.src=`https://www.youtube-nocookie.com/embed/${r.dataset.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;lb.classList.add('on','yt');document.getElementById('lbx').focus()};
+  document.querySelectorAll('.reel.yt').forEach(r=>{r.addEventListener('click',()=>openYt(r));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openYt(r)}})});
+  document.querySelectorAll('.reel:not(.yt)').forEach(r=>r.addEventListener('click',()=>{lbv.src=r.dataset.src;lbv.muted=false;lb.classList.add('on');lbv.play().catch(()=>{});document.getElementById('lbx').focus()}));
   document.getElementById('lbx').onclick=closeLb;
   document.querySelectorAll('.ph').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lb.classList.add('on','img');document.getElementById('lbx').focus()}));
   lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
