@@ -572,7 +572,8 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
   const slides=[...document.querySelectorAll('.slide')];
   const count=document.getElementById('count');
   let i=0;
-  const fit=()=>{const f=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`};
+  const vp=document.querySelector('.deck-viewport');
+  const fit=()=>{const r=vp.getBoundingClientRect(),W=r.width||document.documentElement.clientWidth,H=r.height||document.documentElement.clientHeight;const f=Math.min(W/1920,H/1080);stage.style.transform=`translate(${(W-1920*f)/2}px,${(H-1080*f)/2}px) scale(${f})`};
   const lb=document.getElementById('lb'),lbv=document.getElementById('lbv');
   const show=n=>{i=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('visible',k===i);s.querySelectorAll('.reel video').forEach(v=>{if(k===i){v.play().catch(()=>{})}else{v.pause()}})});count.textContent=`${i+1} / ${slides.length}`};
   const lbi=document.getElementById('lbi');
@@ -581,7 +582,7 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
   document.getElementById('lbx').onclick=closeLb;
   document.querySelectorAll('.ph').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lb.classList.add('on','img');document.getElementById('lbx').focus()}));
   lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-  fit();addEventListener('resize',fit);
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));addEventListener('pageshow',fit);addEventListener('load',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);setTimeout(fit,300);setTimeout(fit,1000);
   addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')closeLb();return}if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}});
   document.getElementById('next').onclick=()=>show(i+1);
   document.getElementById('prev').onclick=()=>show(i-1);
